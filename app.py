@@ -900,20 +900,30 @@ html, body,
     flex: 1 1 auto !important;
 }
 
+.mode-switch {
+    padding: 1rem !important;
+    background: var(--card-bg-elevated) !important;
+    border-radius: var(--radius) !important;
+    border: 2px solid var(--border) !important;
+    margin-bottom: 1.5rem !important;
+}
+
 .mode-switch .gradio-radio-item label,
 .feedback-radio .gradio-radio-item label {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 8px !important;
-    min-height: 48px !important;
-    padding: 12px 14px !important;
-    border-radius: 999px !important;
-    border: 1px solid var(--border) !important;
+    min-height: 52px !important;
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
+    border: 2px solid var(--border) !important;
     background: var(--card-bg) !important;
     color: var(--text-secondary) !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
     transition: var(--transition) !important;
+    cursor: pointer !important;
 }
 
 .mode-switch [role="radio"],
@@ -1050,6 +1060,23 @@ select:focus,
     border-left: 4px solid var(--primary) !important;
     padding: 24px !important;
     line-height: 1.8 !important;
+}
+
+.caption-settings-row {
+    gap: 1.5rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.caption-settings-row > div {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.caption-settings-row label {
+    font-weight: 600 !important;
+    color: var(--text) !important;
+    margin-bottom: 0.5rem !important;
+    display: block !important;
 }
 
 .generated-caption textarea,
@@ -1692,6 +1719,10 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
                         elem_classes=["generated-caption"]
                     )
                 
+                # Transfer Button
+                with gr.Row():
+                    transfer_btn_kw = gr.Button("🔄 Use in Caption → Photo", variant="secondary")
+                
                 # Feedback Section
                 with gr.Row():
                     fb_btn_kw = gr.Button("Submit Feedback", variant="secondary")
@@ -1735,7 +1766,7 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
         
         # Handle feedback submission
         fb_btn_kw.click(
-            fn=lambda f, c: (submit_feedback(f, c), "✅ Thanks for your feedback!"),
+            fn=lambda f, c: (submit_feedback(f, c), gr.update(value="✅ Thanks for your feedback!", visible=True)),
             inputs=[fb_kw, out_caption_kw],
             outputs=[fb_ack_kw],
             show_progress=False
@@ -1787,7 +1818,7 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
         
         # Handle feedback submission
         fb_btn_cap.click(
-            fn=lambda f, c: (submit_feedback(f, c), "✅ Thanks for your feedback!"),
+            fn=lambda f, c: (submit_feedback(f, c), gr.update(value="✅ Thanks for your feedback!", visible=True)),
             inputs=[fb_cap, caption_in],
             outputs=[fb_ack_cap],
             show_progress=False
@@ -1820,28 +1851,32 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
                 
                 with gr.Column(variant="panel"):
                     gr.Markdown("### ⚙️ Caption Settings")
-                    with gr.Row():
+                    with gr.Row(elem_classes="caption-settings-row"):
                         tone_in2 = gr.Dropdown(
                             ["Funny", "Professional", "Motivational", "Casual", "Inspirational"], 
                             value="Casual", 
-                            label="Tone"
+                            label="Tone",
+                            scale=1
                         )
                         platform_in2 = gr.Dropdown(
                             ["Instagram", "LinkedIn", "Twitter"], 
                             value="Instagram", 
-                            label="Platform"
+                            label="Platform",
+                            scale=1
                         )
                     
-                    with gr.Row():
+                    with gr.Row(elem_classes="caption-settings-row"):
                         hashtag_in2 = gr.Dropdown(
                             ["3", "5", "10"], 
                             value="5", 
-                            label="Number of Hashtags"
+                            label="Number of Hashtags",
+                            scale=1
                         )
                         length_in2 = gr.Dropdown(
                             ["Short (0–50)", "Medium (50–120)", "Long (120+)"], 
                             value="Medium (50–120)", 
-                            label="Caption Length"
+                            label="Caption Length",
+                            scale=1
                         )
                 
                 with gr.Row():
@@ -1870,9 +1905,11 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
                         elem_classes=["generated-caption"]
                     )
                 
-                # Copy to Clipboard Button
+                # Copy to Clipboard and Transfer Buttons
                 with gr.Row():
-                    copy_btn = gr.Button("📋 Copy to Clipboard", variant="secondary")
+                    copy_btn = gr.Button("📋 Copy to Clipboard", variant="secondary", scale=1)
+                    transfer_btn = gr.Button("🔄 Use in Caption → Photo", variant="secondary", scale=1)
+                    
                     copy_btn.click(
                         fn=None,
                         js="""() => {
@@ -1896,7 +1933,7 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
         
         # Handle feedback submission
         fb_btn_img.click(
-            fn=lambda f, c: (submit_feedback(f, c), "✅ Thanks for your feedback!"),
+            fn=lambda f, c: (submit_feedback(f, c), gr.update(value="✅ Thanks for your feedback!", visible=True)),
             inputs=[fb_img, out_caption_img],
             outputs=[fb_ack_img],
             show_progress=False
@@ -1935,30 +1972,50 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
     demo.load(update_feedback_display, inputs=[], outputs=[feedback_display])
     
     mode.change(_switch, inputs=[mode], outputs=[kw_group, cap_group, img_group])
+    
+    # Transfer button handlers (added after all groups are defined for scope)
+    transfer_btn_kw.click(
+        fn=lambda caption: (caption, gr.update(value="Caption → Photo")),
+        inputs=[out_caption_kw],
+        outputs=[caption_in, mode],
+        show_progress=False
+    )
+    
+    transfer_btn.click(
+        fn=lambda caption: (caption, gr.update(value="Caption → Photo")),
+        inputs=[out_caption_img],
+        outputs=[caption_in, mode],
+        show_progress=False
+    )
  
 if __name__ == "__main__":
-    # Try port 8500 (commonly used by Streamlit)
+    # Disable Gradio's local API to avoid connection errors
+    os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
+    
+    # Try port 8080 (different from default to avoid conflicts)
     try:
-        print("Starting application on port 8500...")
-        demo.launch(
-            theme=app_theme,
-            css=custom_css,
-            server_name="127.0.0.1",  # Use localhost instead of 0.0.0.0
-            server_port=8500,        # Use port 8500
-            debug=True,
-            show_error=True,
-            share=False,             # Disable share to avoid ngrok issues
-            inbrowser=True          # Automatically open in default browser
-        )
-    except Exception as e:
-        print(f"Error: {e}")
-        print("Trying with a random port...")
+        print("Starting application on port 8080...")
         demo.launch(
             theme=app_theme,
             css=custom_css,
             server_name="127.0.0.1",
-            server_port=0,           # Let the OS assign an available port
-            debug=True,
+            server_port=8080,
+            debug=False,
             show_error=True,
-            inbrowser=True
+            share=False,
+            inbrowser=True,
+            quiet=True
+        )
+    except Exception as e:
+        print(f"Error: {e}")
+        print("Trying with port 8081...")
+        demo.launch(
+            theme=app_theme,
+            css=custom_css,
+            server_name="127.0.0.1",
+            server_port=8081,
+            debug=False,
+            show_error=True,
+            inbrowser=True,
+            quiet=True
         )
