@@ -9,181 +9,267 @@ import gradio as gr  # pyright: ignore[reportMissingImports]
 from gradio.components import HTML  # pyright: ignore[reportMissingImports]
 from dotenv import load_dotenv  # pyright: ignore[reportMissingImports]
 
-# Custom CSS for better UI/UX
+# Custom CSS for Premium AI Creative Studio
 custom_css = """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-    /* Modern Premium Color Palette - Purple/Indigo Theme */
-    --primary: #6366f1;           /* Indigo-500 - Vibrant indigo */
-    --primary-dark: #4f46e5;      /* Indigo-600 - Deeper indigo */
-    --primary-darker: #4338ca;    /* Indigo-700 - Darkest indigo */
-    --primary-light: #818cf8;     /* Indigo-400 - Lighter indigo */
-    --primary-lighter: #e0e7ff;   /* Indigo-100 - Very light for backgrounds */
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* Premium Dark Color System */
+    --background: #0B1020;
+    --surface: #141C2F;
+    --card: #1A2338;
+    --card-hover: #242F4A;
     
-    /* Accent Colors */
-    --secondary: #8b5cf6;         /* Violet-500 - Purple accent */
-    --secondary-dark: #7c3aed;    /* Violet-600 */
-    --secondary-light: #a78bfa;   /* Violet-400 */
+    /* Primary Accent - Purple */
+    --primary: #7C5CFC;
+    --primary-dark: #6B4CE8;
+    --primary-light: #9B7BFF;
+    --primary-gradient: linear-gradient(135deg, #7C5CFC 0%, #34D3FF 100%);
+    --primary-gradient-hover: linear-gradient(135deg, #6B4CE8 0%, #2BC2EE 100%);
     
-    /* Status Colors - Modern & Vibrant */
-    --success: #10b981;           /* Emerald-500 */
-    --success-dark: #059669;      /* Emerald-600 */
-    --success-light: #d1fae5;     /* Emerald-100 */
+    /* Secondary Accent - Cyan */
+    --secondary: #34D3FF;
+    --secondary-dark: #2BC2EE;
+    --secondary-light: #5DE3FF;
     
-    --warning: #f59e0b;           /* Amber-500 */
-    --warning-dark: #d97706;      /* Amber-600 */
-    --warning-light: #fef3c7;     /* Amber-100 */
+    /* Status Colors */
+    --success: #00D084;
+    --success-dark: #00B874;
+    --warning: #FFB547;
+    --warning-dark: #FFA537;
+    --danger: #FF5A7A;
+    --danger-dark: #FF4A6A;
     
-    --error: #ef4444;             /* Red-500 */
-    --error-dark: #dc2626;        /* Red-600 */
-    --error-light: #fee2e2;       /* Red-100 */
+    /* Text Colors */
+    --text-primary: #F7F9FC;
+    --text-secondary: #A7B1C5;
+    --text-muted: #7D879A;
+    --text-disabled: #5A6478;
     
-    --info: #06b6d4;              /* Cyan-500 - Fresh cyan */
-    --info-dark: #0891b2;         /* Cyan-600 */
-    --info-light: #cffafe;        /* Cyan-100 */
+    /* Borders */
+    --border: #2A3550;
+    --border-light: #3A4560;
+    --border-glow: rgba(124, 92, 252, 0.3);
     
-    /* Text Colors - High Contrast */
-    --text: #0f172a;              /* Slate-900 - Deep charcoal */
-    --text-secondary: #1e293b;    /* Slate-800 */
-    --text-light: #475569;        /* Slate-600 - Medium gray */
-    --text-lighter: #64748b;      /* Slate-500 - Light gray */
-    --text-disabled: #94a3b8;     /* Slate-400 */
-    --text-inverse: #ffffff;      /* White text for dark backgrounds */
+    /* Shadows - Premium layered */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 24px rgba(124, 92, 252, 0.15);
+    --shadow-glow-strong: 0 0 40px rgba(124, 92, 252, 0.25);
     
-    /* Backgrounds - Soft & Sophisticated */
-    --background: #f8fafc;        /* Slate-50 - Soft off-white */
-    --background-secondary: #f1f5f9; /* Slate-100 */
-    --card-bg: #ffffff;           /* Pure white */
-    --card-bg-hover: #fafafa;     /* Slightly off-white for hover */
-    --hover-bg: #f1f5f9;          /* Slate-100 */
-    --surface: #ffffff;           /* Surface white */
-    --surface-elevated: #ffffff;  /* Elevated surface */
-    
-    /* Borders & Dividers */
-    --border: #e2e8f0;            /* Slate-200 */
-    --border-light: #f1f5f9;      /* Slate-100 */
-    --border-dark: #cbd5e1;       /* Slate-300 */
-    --divider: #e2e8f0;           /* Divider color */
-    
-    /* Shadows - Modern & Layered */
-    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    --shadow-colored: 0 10px 15px -3px rgba(99, 102, 241, 0.3), 0 4px 6px -4px rgba(99, 102, 241, 0.2);
+    /* Glassmorphism */
+    --glass-bg: rgba(26, 35, 56, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(20px);
     
     /* Border Radius */
-    --radius-sm: 0.375rem;        /* 6px */
-    --radius: 0.5rem;             /* 8px */
-    --radius-md: 0.75rem;         /* 12px */
-    --radius-lg: 1rem;            /* 16px */
-    --radius-xl: 1.5rem;          /* 24px */
-    --radius-full: 9999px;        /* Full rounded */
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
     
     /* Transitions */
-    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-fast: 0.15s ease;
+    --transition: 0.25s ease;
+    --transition-slow: 0.4s ease;
+    --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 div#component-0 {
-    max-width: 1400px !important;
+    max-width: 1600px !important;
     margin: 0 auto !important;
+    padding: 0 !important;
 }
 
 .gradio-container {
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+    background: var(--background) !important;
+    background-image: 
+        radial-gradient(ellipse at 0% 0%, rgba(124, 92, 252, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(52, 211, 255, 0.08) 0%, transparent 50%) !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    color: var(--text) !important;
+    color: var(--text-primary) !important;
     line-height: 1.6 !important;
     min-height: 100vh !important;
-    --body-text-color: var(--text) !important;
+    --body-text-color: var(--text-primary) !important;
     --body-text-size: 16px !important;
     --body-line-height: 1.6 !important;
-    padding: 2rem 1.5rem !important;
-    max-width: 1400px !important;
+    padding: 0 !important;
+    max-width: 100% !important;
     margin: 0 auto !important;
 }
 
-.gradio-header {
-    border-bottom: 2px solid var(--border) !important;
-    padding: 2rem 0 1.5rem 0 !important;
-    background: rgba(255, 255, 255, 0.8) !important;
-    backdrop-filter: blur(10px) !important;
-    margin-bottom: 2rem !important;
-}
-
-.gradio-tabitem {
-    padding: 0 !important;
-    background: transparent !important;
-}
-
-.gradio-tabitem--selected {
-    border-bottom: 3px solid var(--primary) !important;
-    color: var(--primary) !important;
-    font-weight: 700 !important;
-    background: linear-gradient(to top, var(--primary-lighter) 0%, transparent 100%) !important;
-}
-
-.gradio-radio-item input[type="radio"]:checked + label {
-    color: var(--primary) !important;
-    font-weight: 600 !important;
-    background: var(--primary-lighter) !important;
-    padding: 0.25rem 0.75rem !important;
-    border-radius: var(--radius) !important;
-}
-
-.gradio-radio-item label:hover {
-    color: var(--primary-dark) !important;
-    background: var(--primary-lighter) !important;
-    padding: 0.25rem 0.75rem !important;
-    border-radius: var(--radius) !important;
-    transition: var(--transition) !important;
-}
-
-.gradio-group {
-    gap: 0.75rem !important;
-}
-
-.gradio-radio-group .gr-group-title {
-    color: white !important;
-}
-
-.gr-accordion {
-    background: var(--card-bg) !important;
-    border: 1px solid var(--border) !important;
-    border-radius: var(--radius-md) !important;
-    margin: 1rem 0 !important;
+/* ===== HERO SECTION ===== */
+.hero-section {
+    text-align: center !important;
+    padding: 4rem 2rem 3rem 2rem !important;
+    position: relative !important;
     overflow: hidden !important;
-    box-shadow: var(--shadow-sm) !important;
-    transition: var(--transition) !important;
 }
 
-.gr-accordion:hover {
-    box-shadow: var(--shadow) !important;
-    border-color: var(--primary-light) !important;
+.hero-section::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -50% !important;
+    left: -50% !important;
+    width: 200% !important;
+    height: 200% !important;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(124, 92, 252, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(52, 211, 255, 0.1) 0%, transparent 40%) !important;
+    animation: heroGlow 15s ease-in-out infinite !important;
+    pointer-events: none !important;
 }
 
-.gr-accordion .gr-group-title {
-    color: var(--text-inverse) !important;
+@keyframes heroGlow {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(2%, 2%) rotate(1deg); }
+    66% { transform: translate(-1%, 1%) rotate(-1deg); }
+}
+
+.hero-title {
+    font-size: 3.5rem !important;
+    font-weight: 800 !important;
     background: var(--primary-gradient) !important;
-    padding: 1rem 1.25rem !important;
-    margin: 0 !important;
-    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
-    font-weight: 600 !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 1rem !important;
+    letter-spacing: -0.02em !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem !important;
+    color: var(--text-secondary) !important;
+    max-width: 600px !important;
+    margin: 0 auto 2rem auto !important;
+    line-height: 1.7 !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.hero-cta {
+    display: flex !important;
+    gap: 1rem !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.hero-btn {
+    padding: 1rem 2rem !important;
+    border-radius: var(--radius) !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
     transition: var(--transition) !important;
+    border: none !important;
+    box-shadow: var(--shadow-glow) !important;
+    font-family: 'Inter', sans-serif !important;
+    background: var(--primary-gradient) !important;
+    color: #ffffff !important;
 }
 
-.gr-accordion .gr-group-title:hover {
-    background: linear-gradient(135deg, #5a5fd9 0%, #6a3f8f 100%) !important;
+.hero-btn:hover {
+    background: var(--primary-gradient-hover) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: var(--shadow-glow-strong) !important;
 }
 
-.gr-accordion .gr-group-content {
+.hero-btn.secondary {
+    background: var(--card) !important;
+    color: var(--text-primary) !important;
+    border: 2px solid var(--border) !important;
+}
+
+.hero-btn.secondary:hover {
+    background: var(--card-hover) !important;
+    border-color: var(--primary) !important;
+}
+
+/* ===== MODE CARDS ===== */
+.mode-switch {
     padding: 1.5rem !important;
-    background: var(--card-bg) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--glass-border) !important;
+    margin-bottom: 2rem !important;
+    box-shadow: var(--shadow) !important;
+}
+
+.mode-switch .gradio-radio-item {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.mode-switch .gradio-radio-item label {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    min-height: 100px !important;
+    padding: 1.5rem !important;
+    border-radius: var(--radius) !important;
+    border: 2px solid var(--border) !important;
+    background: var(--card) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    transition: var(--transition) !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.mode-switch .gradio-radio-item label::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: var(--primary-gradient) !important;
+    opacity: 0 !important;
+    transition: var(--transition) !important;
+    z-index: 0 !important;
+}
+
+.mode-switch .gradio-radio-item label > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.mode-switch .gradio-radio-item label:hover {
+    border-color: var(--primary) !important;
+    background: var(--card-hover) !important;
+    transform: translateY(-4px) !important;
+    box-shadow: var(--shadow-glow) !important;
+    color: var(--text-primary) !important;
+}
+
+.mode-switch .gradio-radio-item input[type="radio"]:checked + label {
+    border-color: var(--primary) !important;
+    background: var(--primary-gradient) !important;
+    color: #ffffff !important;
+    transform: translateY(-4px) !important;
+    box-shadow: var(--shadow-glow-strong) !important;
+}
+
+.mode-switch .gradio-radio-item input[type="radio"]:checked + label::before {
+    opacity: 1 !important;
+}
+
+.mode-switch .gradio-radio-item input[type="radio"] {
+    display: none !important;
 }
 
 /* ===== BUTTON STYLES ===== */
@@ -192,29 +278,29 @@ button {
     align-items: center !important;
     justify-content: center !important;
     gap: 0.5rem !important;
-    padding: 0.75rem 1.5rem !important;
+    padding: 0.875rem 1.75rem !important;
     border-radius: var(--radius) !important;
     font-weight: 600 !important;
     font-size: 1rem !important;
     line-height: 1.5 !important;
     cursor: pointer !important;
     transition: var(--transition) !important;
-    border: 2px solid transparent !important;
+    border: none !important;
     box-shadow: var(--shadow-sm) !important;
-    min-width: 120px !important;
+    min-width: 140px !important;
     text-align: center !important;
+    font-family: 'Inter', sans-serif !important;
 }
 
 /* Primary Button */
 button.variant-primary {
     background: var(--primary-gradient) !important;
-    color: var(--text-inverse) !important;
-    border: none !important;
-    font-weight: 600 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
     border-radius: var(--radius) !important;
-    padding: 0.875rem 1.75rem !important;
+    padding: 1rem 2rem !important;
     transition: var(--transition) !important;
-    box-shadow: var(--shadow-sm) !important;
+    box-shadow: var(--shadow-glow) !important;
     position: relative !important;
     overflow: hidden !important;
 }
@@ -231,9 +317,9 @@ button.variant-primary::before {
 }
 
 button.variant-primary:hover {
-    background: linear-gradient(135deg, #4f46e5 0%, #6a3f8f 100%) !important;
-    transform: translateY(-2px) !important;
-    box-shadow: var(--shadow-colored) !important;
+    background: var(--primary-gradient-hover) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: var(--shadow-glow-strong) !important;
 }
 
 button.variant-primary:hover::before {
@@ -241,25 +327,23 @@ button.variant-primary:hover::before {
 }
 
 button.variant-primary:active {
-    transform: translateY(0) !important;
-    box-shadow: var(--shadow-sm) !important;
+    transform: translateY(-1px) !important;
 }
 
 /* Secondary Button */
 button.variant-secondary {
-    background: var(--card-bg) !important;
-    color: var(--primary) !important;
-    border: 2px solid var(--primary) !important;
+    background: var(--card) !important;
+    color: var(--text-primary) !important;
+    border: 2px solid var(--border) !important;
     font-weight: 600 !important;
     transition: var(--transition) !important;
 }
 
 button.variant-secondary:hover {
-    background: var(--primary-lighter) !important;
-    color: var(--primary-dark) !important;
-    border-color: var(--primary-dark) !important;
+    background: var(--card-hover) !important;
+    border-color: var(--primary) !important;
     transform: translateY(-2px) !important;
-    box-shadow: var(--shadow) !important;
+    box-shadow: var(--shadow-glow) !important;
 }
 
 button.variant-secondary:active {
@@ -269,7 +353,7 @@ button.variant-secondary:active {
 /* Success Button */
 button.variant-success {
     background: var(--success) !important;
-    color: var(--text-inverse) !important;
+    color: #ffffff !important;
     border-color: var(--success) !important;
     transition: var(--transition) !important;
 }
@@ -278,44 +362,7 @@ button.variant-success:hover {
     background: var(--success-dark) !important;
     border-color: var(--success-dark) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3) !important;
-}
-
-/* Warning Button */
-button.variant-warning {
-    background: var(--warning) !important;
-    color: var(--text-inverse) !important;
-    border-color: var(--warning) !important;
-    transition: var(--transition) !important;
-}
-
-button.variant-warning:hover {
-    background: var(--warning-dark) !important;
-    border-color: var(--warning-dark) !important;
-    transform: translateY(-2px) !important;
-    box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.3) !important;
-}
-
-/* Error Button */
-button.variant-error {
-    background: var(--error) !important;
-    color: var(--text-inverse) !important;
-    border-color: var(--error) !important;
-    transition: var(--transition) !important;
-}
-
-button.variant-error:hover {
-    background: var(--error-dark) !important;
-    border-color: var(--error-dark) !important;
-    transform: translateY(-2px) !important;
-    box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.3) !important;
-}
-
-/* Button Icons */
-button i, button svg {
-    width: 1.25rem !important;
-    height: 1.25rem !important;
-    flex-shrink: 0 !important;
+    box-shadow: 0 8px 24px rgba(0, 208, 132, 0.3) !important;
 }
 
 /* Button States */
@@ -323,70 +370,52 @@ button:disabled {
     opacity: 0.5 !important;
     cursor: not-allowed !important;
     transform: none !important;
-    filter: grayscale(0.3) !important;
 }
 
 button:active {
     transform: translateY(0) !important;
-    box-shadow: var(--shadow-sm) !important;
-}
-
-/* Button Groups */
-.button-group {
-    display: flex !important;
-    gap: 0.75rem !important;
-    flex-wrap: wrap !important;
-    margin: 1rem 0 !important;
-}
-
-.button-group button {
-    margin: 0 !important;
 }
 
 /* ===== FORM ELEMENTS ===== */
 input, textarea, select {
     width: 100% !important;
-    padding: 0.875rem 1.25rem !important;
+    padding: 1rem 1.25rem !important;
     border: 2px solid var(--border) !important;
     border-radius: var(--radius) !important;
-    background: var(--card-bg) !important;
-    color: var(--text) !important;
+    background: var(--card) !important;
+    color: var(--text-primary) !important;
     font-size: 1rem !important;
     line-height: 1.5 !important;
     transition: var(--transition) !important;
-    box-shadow: var(--shadow-xs) !important;
+    box-shadow: var(--shadow-sm) !important;
     margin-bottom: 1rem !important;
+    font-family: 'Inter', sans-serif !important;
 }
 
 input:hover, textarea:hover, select:hover {
-    border-color: var(--border-dark) !important;
-    box-shadow: var(--shadow-sm) !important;
+    border-color: var(--border-light) !important;
+    box-shadow: var(--shadow) !important;
 }
 
 input:focus, textarea:focus, select:focus {
     outline: none !important;
     border-color: var(--primary) !important;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), var(--shadow-sm) !important;
-    background: var(--card-bg) !important;
-}
-
-/* Input Groups */
-.input-group {
-    margin-bottom: 1.5rem !important;
+    box-shadow: 0 0 0 4px rgba(124, 92, 252, 0.15), var(--shadow-glow) !important;
+    background: var(--card-hover) !important;
 }
 
 /* Labels */
 label {
     display: block !important;
-    margin-bottom: 0.5rem !important;
+    margin-bottom: 0.625rem !important;
     font-weight: 600 !important;
-    color: var(--text) !important;
+    color: var(--text-primary) !important;
     font-size: 0.9375rem !important;
 }
 
 /* Textarea */
 textarea {
-    min-height: 150px !important;
+    min-height: 120px !important;
     resize: vertical !important;
     line-height: 1.6 !important;
 }
@@ -394,249 +423,399 @@ textarea {
 /* Select Dropdown */
 select {
     appearance: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%237C5CFC'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
-    background-position: right 0.75rem center !important;
+    background-position: right 1rem center !important;
     background-size: 1.25rem !important;
-    padding-right: 2.5rem !important;
+    padding-right: 3rem !important;
 }
 
 /* Checkboxes and Radios */
 input[type='radio'], input[type='checkbox'] {
     width: auto !important;
     margin-right: 0.5rem !important;
-    transform: scale(1.15) !important;
+    transform: scale(1.2) !important;
+    accent-color: var(--primary) !important;
 }
 
-/* Form Groups */
-.form-group {
+/* ===== CARDS & CONTAINERS ===== */
+.card {
+    background: var(--card) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 2rem !important;
+    box-shadow: var(--shadow) !important;
     margin-bottom: 1.5rem !important;
+    border: 1px solid var(--border) !important;
+    transition: var(--transition) !important;
+    position: relative !important;
+    overflow: hidden !important;
 }
 
-.form-group label {
-    margin-bottom: 0.5rem !important;
-    display: block !important;
+.card::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 3px !important;
+    background: var(--primary-gradient) !important;
+    transform: scaleX(0) !important;
+    transition: var(--transition) !important;
 }
 
-
-.label {
-    font-weight: 500 !important;
-    margin-bottom: 0.25rem !important;
-    color: var(--text) !important;
+.card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border-color: var(--border-glow) !important;
 }
 
-.feedback-emoji {
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: transform 0.2s;
+.card:hover::before {
+    transform: scaleX(1) !important;
 }
 
-.feedback-emoji:hover {
-    transform: scale(1.2);
+.card-header {
+    margin-bottom: 1.5rem !important;
+    padding-bottom: 1rem !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.card-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    margin: 0 0 0.5rem 0 !important;
+    color: var(--text-primary) !important;
+}
+
+.card-body {
+    padding: 0.5rem 0 !important;
+}
+
+.result-card {
+    background: var(--card) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 2rem !important;
+    box-shadow: var(--shadow) !important;
+    margin: 1rem 0 !important;
+    border: 1px solid var(--border) !important;
+    transition: var(--transition) !important;
+}
+
+.result-card:hover {
+    box-shadow: var(--shadow-lg) !important;
+    border-color: var(--border-glow) !important;
+    transform: translateY(-4px) !important;
+}
+
+.preview-container {
+    position: relative !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow) !important;
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    transition: var(--transition) !important;
+}
+
+.preview-container:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border-color: var(--border-glow) !important;
 }
 
 .download-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
     background: var(--primary-gradient) !important;
-    color: var(--text-inverse) !important;
-    padding: 0.625rem 1.25rem !important;
+    color: #ffffff !important;
+    padding: 0.75rem 1.5rem !important;
     border-radius: var(--radius) !important;
     text-decoration: none !important;
-    margin: 0.25rem;
+    margin: 0.25rem !important;
     font-size: 0.875rem !important;
     font-weight: 600 !important;
     transition: var(--transition) !important;
-    box-shadow: var(--shadow-sm) !important;
+    box-shadow: var(--shadow-glow) !important;
     border: none !important;
 }
 
 .download-btn:hover {
-    background: linear-gradient(135deg, #4f46e5 0%, #6a3f8f 100%) !important;
-    color: var(--text-inverse) !important;
+    background: var(--primary-gradient-hover) !important;
+    color: #ffffff !important;
     transform: translateY(-2px) !important;
-    box-shadow: var(--shadow) !important;
-}
-
-.preview-container {
-    position: relative;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    transition: var(--transition);
-}
-
-.preview-container:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary-light);
+    box-shadow: var(--shadow-glow-strong) !important;
 }
 
 .download-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    justify-content: center;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+    margin-top: 1.5rem !important;
+    justify-content: center !important;
 }
 
-.result-card {
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    padding: 1.75rem;
-    box-shadow: var(--shadow);
-    margin: 1rem 0;
-    border: 1px solid var(--border);
-    transition: var(--transition);
+.feedback-emoji {
+    font-size: 2rem !important;
+    cursor: pointer !important;
+    transition: var(--transition-bounce) !important;
+    padding: 0.5rem !important;
 }
 
-.result-card:hover {
-    box-shadow: var(--shadow-md);
-    border-color: var(--primary-light);
-    transform: translateY(-2px);
+.feedback-emoji:hover {
+    transform: scale(1.3) !important;
 }
 
 .hidden {
     display: none !important;
 }
 
-/* ===== CARDS & CONTAINERS ===== */
-.card {
-    background: var(--card-bg);
-    border-radius: var(--radius-md);
-    padding: 2rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--border);
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
+/* ===== WORKSPACE & PANELS ===== */
+.workspace {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--glass-border) !important;
+    padding: 2rem !important;
+    box-shadow: var(--shadow) !important;
 }
 
-.card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--primary-gradient);
-    transform: scaleX(0);
-    transition: var(--transition);
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary-light);
-}
-
-.card:hover::before {
-    transform: scaleX(1);
-}
-
-.card-header {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-}
-
-.card-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin: 0 0 0.5rem 0;
-    color: var(--text);
-}
-
-.card-body {
-    padding: 0.5rem 0;
-}
-
-/* ===== TABS ===== */
-.gradio-tabs {
-    border-bottom: 2px solid var(--border);
-    margin-bottom: 2rem !important;
-    background: rgba(255, 255, 255, 0.6) !important;
-    backdrop-filter: blur(10px) !important;
-    border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
-    padding: 0.5rem 1rem 0 1rem !important;
-}
-
-.gradio-tabitem {
-    padding: 0.875rem 1.5rem !important;
-    font-weight: 600 !important;
-    color: var(--text-light) !important;
-    border-bottom: 3px solid transparent !important;
-    margin-right: 0.5rem !important;
+.panel {
+    background: var(--card) !important;
+    border-radius: var(--radius-md) !important;
+    padding: 1.5rem !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-sm) !important;
     transition: var(--transition) !important;
-    border-radius: var(--radius) var(--radius) 0 0 !important;
-    position: relative !important;
 }
 
-.gradio-tabitem:hover {
-    color: var(--primary) !important;
-    background: var(--primary-lighter) !important;
+.panel:hover {
+    border-color: var(--border-light) !important;
+    box-shadow: var(--shadow) !important;
 }
 
-.gradio-tabitem--selected {
-    color: var(--primary) !important;
-    border-bottom: 3px solid var(--primary) !important;
-    background: linear-gradient(to bottom, var(--primary-lighter) 0%, transparent 100%) !important;
+/* ===== CAPTION SETTINGS ===== */
+.caption-settings-row {
+    gap: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.caption-settings-row > div {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.caption-settings-row label {
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 0.625rem !important;
+    display: block !important;
+}
+
+/* ===== KEYWORD CHIPS ===== */
+.keyword-chips {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+    margin-bottom: 1rem !important;
+    align-items: center !important;
+}
+
+.chip-label {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    margin-right: 0.5rem !important;
+}
+
+.chip {
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-full) !important;
+    background: var(--card) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.chip:hover {
+    background: var(--primary-gradient) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-glow) !important;
+}
+
+/* ===== GENERATED CAPTION ===== */
+.generated-caption {
+    background: var(--card) !important;
+    border-left: 4px solid var(--primary) !important;
+    padding: 1.5rem !important;
+    border-radius: var(--radius) !important;
+    line-height: 1.8 !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* ===== MARKDOWN STYLES ===== */
+.gradio-container .prose h1,
+.gradio-container .prose h2,
+.gradio-container .prose h3 {
+    color: var(--text-primary) !important;
     font-weight: 700 !important;
 }
 
-/* ===== LAYOUT UTILITIES ===== */
-.container {
-    max-width: 1200px !important;
-    margin: 0 auto !important;
-    padding: 0 1.5rem !important;
-    width: 100% !important;
+.gradio-container .prose p,
+.gradio-container .prose li {
+    color: var(--text-secondary) !important;
 }
 
-.row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    margin: 0 -1rem !important;
+.gradio-container .prose strong {
+    color: var(--text-primary) !important;
 }
 
-.col {
-    flex: 1 !important;
-    padding: 0 1rem !important;
-    min-width: 280px !important;
+/* ===== IMAGE COMPONENTS ===== */
+.result-image {
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow) !important;
+    border: 2px solid var(--border) !important;
+    transition: var(--transition) !important;
 }
 
-/* Spacing Utilities */
-.mt-1 { margin-top: 0.5rem !important; }
-.mt-2 { margin-top: 1rem !important; }
-.mt-3 { margin-top: 1.5rem !important; }
-.mt-4 { margin-top: 2rem !important; }
-.mb-1 { margin-bottom: 0.5rem !important; }
-.mb-2 { margin-bottom: 1rem !important; }
-.mb-3 { margin-bottom: 1.5rem !important; }
-.mb-4 { margin-bottom: 2rem !important; }
-.p-2 { padding: 1rem !important; }
-.p-3 { padding: 1.5rem !important; }
-.p-4 { padding: 2rem !important; }
+.result-image:hover {
+    border-color: var(--border-glow) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
 
-/* Flex Utilities */
-.d-flex { display: flex !important; }
-.flex-col { flex-direction: column !important; }
-.items-center { align-items: center !important; }
-.justify-between { justify-content: space-between !important; }
-.gap-1 { gap: 0.5rem !important; }
-.gap-2 { gap: 1rem !important; }
-.gap-3 { gap: 1.5rem !important; }
-.gap-4 { gap: 2rem !important; }
+/* ===== PREMIUM UPLOAD COMPONENT ===== */
+.premium-upload {
+    border: 2px dashed var(--border-light) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 2rem !important;
+    background: var(--card) !important;
+    transition: var(--transition) !important;
+    position: relative !important;
+}
 
-/* Text Utilities */
-.text-center { text-align: center !important; }
-.text-muted { color: var(--text-light) !important; }
-.font-medium { font-weight: 500 !important; }
-.font-bold { font-weight: 700 !important; }
-.w-full { width: 100% !important; }
+.premium-upload:hover {
+    border-color: var(--primary) !important;
+    background: var(--card-hover) !important;
+    box-shadow: var(--shadow-glow) !important;
+}
+
+.premium-upload::before {
+    content: '📷' !important;
+    font-size: 3rem !important;
+    display: block !important;
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+    opacity: 0.5 !important;
+}
+
+.premium-upload::after {
+    content: 'Drag & drop or click to upload' !important;
+    display: block !important;
+    text-align: center !important;
+    color: var(--text-muted) !important;
+    font-size: 0.875rem !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem !important;
+    }
+    
+    .mode-switch .gradio-radio-item label {
+        min-height: 80px !important;
+        padding: 1rem !important;
+        font-size: 0.875rem !important;
+    }
+    
+    .workspace {
+        padding: 1.5rem !important;
+    }
+    
+    .card {
+        padding: 1.5rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem !important;
+    }
+    
+    .hero-cta {
+        flex-direction: column !important;
+    }
+    
+    .hero-cta button {
+        width: 100% !important;
+    }
+    
+    .mode-switch {
+        padding: 1rem !important;
+    }
+    
+    .mode-switch .gradio-radio-item {
+        min-width: 100% !important;
+    }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-out !important;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.4s ease-out !important;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite !important;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--surface) !important;
+    border-radius: var(--radius) !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-light) !important;
+    border-radius: var(--radius) !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-glow) !important;
+}
 
 /* Responsive Helpers */
 @media (max-width: 768px) {
@@ -1649,15 +1828,36 @@ def view_feedback():
         </div>
         """
 
-with gr.Blocks(title="Social Media Post Generator") as demo:
-    with gr.Column():
-        gr.Markdown("## 🌐 Social Media Post & Image Generator")
-        gr.Markdown("Caption length varies — Short (0–50): 22% • Medium (50–120): 55% • Long (120+): 23%")
+with gr.Blocks(title="AI Social Studio") as demo:
+    with gr.Column(elem_classes=["hero-section"]):
+        gr.HTML("""
+        <div class="hero-content">
+            <h1 class="hero-title">AI Social Studio</h1>
+            <p class="hero-subtitle">Generate captions, hashtags, posters and social-ready content using AI.</p>
+            <div class="hero-cta">
+                <button class="hero-btn" onclick="document.querySelector('input[value=\"Keywords → Both\"]').click();">
+                    🚀 Generate Both
+                </button>
+                <button class="hero-btn secondary" onclick="document.querySelector('input[value=\"Caption → Photo\"]').click();">
+                    📝 Generate Caption
+                </button>
+                <button class="hero-btn secondary" onclick="document.querySelector('input[value=\"Photo → Caption\"]').click();">
+                    🖼️ Generate Poster
+                </button>
+            </div>
+        </div>
+        """)
 
+    with gr.Column():
         mode = gr.Radio(
-            ["Photo → Caption", "Caption → Photo", "Keywords → Both", "View Feedback"],
+            [
+                {"label": "📷 Photo → Caption", "value": "Photo → Caption"},
+                {"label": "✍️ Caption → Photo", "value": "Caption → Photo"},
+                {"label": "🎯 Keywords → Both", "value": "Keywords → Both"},
+                {"label": "📊 View Feedback", "value": "View Feedback"}
+            ],
             value="Keywords → Both",
-            label="Mode",
+            label="",
             elem_classes=["mode-switch"]
         )
 
@@ -1665,8 +1865,24 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
         with gr.Row():
             with gr.Column(scale=2):
                 # Input Section
-                with gr.Column(variant="panel"):
+                with gr.Column(variant="panel", elem_classes=["workspace"]):
                     gr.Markdown("### 🎯 Input Parameters")
+                    
+                    # Keyword suggestion chips
+                    gr.HTML("""
+                    <div class="keyword-chips">
+                        <span class="chip-label">Quick suggestions:</span>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Travel adventure sunset vibes';">Travel</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Fitness workout motivation';">Fitness</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Coffee morning aesthetic';">Coffee</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Startup tech innovation';">Startup</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Coding programming developer';">Coding</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Photography nature landscape';">Photography</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Marketing brand growth';">Marketing</button>
+                        <button class="chip" onclick="document.querySelector('input[placeholder*=\\'coffee\\']').value = 'Food culinary delicious';">Food</button>
+                    </div>
+                    """)
+                    
                     with gr.Row():
                         keywords_input = gr.Textbox(
                             label="Keywords", 
@@ -1709,7 +1925,7 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
                     )
                 
                 # Caption Output
-                with gr.Column(variant="panel"):
+                with gr.Column(variant="panel", elem_classes=["panel"]):
                     gr.Markdown("### 📝 Generated Caption")
                     out_caption_kw = gr.Textbox(
                         label="",
@@ -1730,9 +1946,10 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
             
             # Right Column - Image Preview and Downloads
             with gr.Column(scale=3):
-                with gr.Column(variant="panel", elem_classes=["preview-container"]):
+                with gr.Column(variant="panel", elem_classes=["panel preview-container"]):
+                    gr.Markdown("### 🖼️ Generated Image")
                     out_image_kw = gr.Image(
-                        label="Generated Image", 
+                        label="", 
                         type="pil",
                         show_label=False,
                         elem_classes=["result-image"]
@@ -1776,10 +1993,14 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
     with gr.Group(visible=False) as cap_group:
         with gr.Row():
             with gr.Column(scale=2):
-                caption_in = gr.Textbox(label="Caption / Prompt", 
-                                     placeholder="Describe the desired image",
-                                     lines=4,
-                                     elem_classes=["generated-caption"])
+                with gr.Column(variant="panel", elem_classes=["workspace"]):
+                    gr.Markdown("### ✍️ Caption / Prompt")
+                    caption_in = gr.Textbox(
+                        label="", 
+                        placeholder="Describe the desired image",
+                        lines=4,
+                        show_label=False
+                    )
                 with gr.Row():
                     btn_cap = gr.Button("✨ Generate Image", variant="primary")
                     fb_cap = gr.Radio(["😡 Poor", "😕 Average", "🙂 Good", "😊 Great", "❤️ Love it"], 
@@ -1788,11 +2009,14 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
                                    elem_classes=["feedback-radio"])
             
             with gr.Column(scale=3):
-                with gr.Column(variant="panel", elem_classes=["preview-container"]):
-                    out_image_cap = gr.Image(label="Generated Image", 
-                                          type="pil",
-                                          show_label=False,
-                                          elem_classes=["result-image"])
+                with gr.Column(variant="panel", elem_classes=["panel preview-container"]):
+                    gr.Markdown("### 🖼️ Generated Image")
+                    out_image_cap = gr.Image(
+                        label="", 
+                        type="pil",
+                        show_label=False,
+                        elem_classes=["result-image"]
+                    )
                 
                 # Download section
                 download_section_cap = gr.HTML(visible=False, elem_classes=["download-section"])
@@ -1835,10 +2059,10 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
         with gr.Row():
             # Left Column - Inputs
             with gr.Column(scale=2):
-                with gr.Column(variant="panel"):
+                with gr.Column(variant="panel", elem_classes=["workspace"]):
                     gr.Markdown("### 📷 Upload & Describe")
                     img_in = gr.Image(
-                        label="Upload Photo", 
+                        label="", 
                         type="pil",
                         show_label=False,
                         elem_classes=["premium-upload"]
@@ -1849,7 +2073,7 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
                         lines=2
                     )
                 
-                with gr.Column(variant="panel"):
+                with gr.Column(variant="panel", elem_classes=["panel"]):
                     gr.Markdown("### ⚙️ Caption Settings")
                     with gr.Row(elem_classes="caption-settings-row"):
                         tone_in2 = gr.Dropdown(
@@ -1895,7 +2119,7 @@ with gr.Blocks(title="Social Media Post Generator") as demo:
             
             # Right Column - Results
             with gr.Column(scale=3):
-                with gr.Column(variant="panel"):
+                with gr.Column(variant="panel", elem_classes=["panel"]):
                     gr.Markdown("### 📝 Generated Caption")
                     out_caption_img = gr.Textbox(
                         label="",
@@ -1992,14 +2216,14 @@ if __name__ == "__main__":
     # Disable Gradio's local API to avoid connection errors
     os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
     
-    # Try port 8080 (different from default to avoid conflicts)
+    # Try port 8083 (different from default to avoid conflicts)
     try:
-        print("Starting application on port 8080...")
+        print("Starting application on port 8083...")
         demo.launch(
             theme=app_theme,
             css=custom_css,
             server_name="127.0.0.1",
-            server_port=8080,
+            server_port=8083,
             debug=False,
             show_error=True,
             share=False,
@@ -2008,7 +2232,7 @@ if __name__ == "__main__":
         )
     except Exception as e:
         print(f"Error: {e}")
-        print("Trying with port 8081...")
+        print("Trying with port 8083...")
         demo.launch(
             theme=app_theme,
             css=custom_css,

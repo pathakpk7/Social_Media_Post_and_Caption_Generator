@@ -23,3 +23,8 @@ env/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example

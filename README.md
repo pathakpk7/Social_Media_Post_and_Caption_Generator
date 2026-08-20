@@ -73,21 +73,31 @@ A comprehensive AI-powered tool that helps content creators, marketers, and soci
      ```
 
 ## 🏃‍♂️ Running the Application
+  Here are the exact commands to run the project step-by-step:
 
-1. **Start the application**
-   ```bash
-   python app.py
-   ```
+1️⃣ Start Backend (FastAPI)
+Open terminal #1:
 
-2. **Access the web interface**
-   Open your browser and navigate to:
-   ```
-   http://localhost:8500
-   ```
-   or
-   ```
-   http://127.0.0.1:8500
-   ```
+powershell
+
+
+cd backend
+python -m uvicorn app.main:app --port 8000 --reload
+
+📍 Backend runs at: http://localhost:8000
+
+2️⃣ Start Frontend (React)
+Open terminal #2:
+
+powershell
+
+
+cd frontend
+npm run dev
+📍 Web App opens at: http://localhost:5173
+
+3️⃣ Open in Browser
+Visit http://localhost:5173 to access AI Social Studio.
 
 ## 📖 Usage Guide
 

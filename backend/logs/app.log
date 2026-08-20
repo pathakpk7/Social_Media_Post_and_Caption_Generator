@@ -1,0 +1,204 @@
+2026-08-02 14:54:11,456 - app.core.security - INFO - Security middleware configured
+2026-08-02 14:54:11,457 - app.core.security - INFO - Security middleware configured
+2026-08-02 14:54:11,459 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-02 14:54:11,459 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-02 14:54:11,459 - app.main - INFO - Environment: development
+2026-08-02 14:54:11,459 - app.main - INFO - Environment: development
+2026-08-02 14:54:21,469 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-02 14:54:21,470 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-02 14:54:21,470 - app.main - INFO - Gemini model initialized successfully
+2026-08-02 14:54:21,567 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-02 14:54:21,567 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-02 14:54:21,567 - app.main - INFO - Gemini model initialized successfully
+2026-08-02 14:56:13,213 - app.main - INFO - Shutting down application
+2026-08-20 02:35:28,570 - app.core.security - INFO - Security middleware configured
+2026-08-20 02:35:28,601 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 02:35:28,601 - app.main - INFO - Environment: development
+2026-08-20 02:35:32,029 - app.core.security - INFO - Security middleware configured
+2026-08-20 02:35:32,030 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 02:35:32,030 - app.main - INFO - Environment: development
+2026-08-20 02:35:38,875 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 02:35:38,875 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 02:35:38,875 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 02:35:44,409 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 02:35:44,410 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 02:35:44,410 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 02:35:44,412 - app.main - INFO - Shutting down application
+2026-08-20 02:35:49,880 - app.core.security - INFO - Security middleware configured
+2026-08-20 02:35:49,881 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 02:35:49,881 - app.main - INFO - Environment: development
+2026-08-20 02:35:57,865 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 02:35:57,865 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 02:35:57,865 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 02:35:57,866 - app.main - INFO - Shutting down application
+2026-08-20 02:36:29,866 - app.api.caption - INFO - Caption generation request: keywords=launching AI Social Studio...
+2026-08-20 02:36:29,868 - app.services.gemini_service - INFO - Generating caption with: tone=Professional, platform=LinkedIn, hashtags=3
+2026-08-20 02:36:47,359 - app.api.image - INFO - Image generation request: caption=Excited to announce AI Social Studio launch!...
+2026-08-20 02:36:47,359 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 02:36:47,875 - app.services.image_service - WARNING - Hugging Face image generation failed/fallback: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 02:36:56,472 - app.api.feedback - INFO - Feedback submission: feeling=Excellent
+2026-08-20 02:36:56,472 - app.services.feedback_service - INFO - Saving feedback to: C:\Users\patha\OneDrive\Desktop\Social_media_post_and_caption_generator\backend\app\services\user_feedback.json
+2026-08-20 02:36:56,479 - app.services.feedback_service - INFO - Feedback saved successfully
+2026-08-20 02:37:03,244 - app.api.feedback - INFO - Retrieving feedback history
+2026-08-20 02:37:03,245 - app.services.feedback_service - INFO - Retrieved 1 feedback entries
+2026-08-20 02:49:12,782 - app.core.security - INFO - Security middleware configured
+2026-08-20 02:49:12,784 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 02:49:12,784 - app.main - INFO - Environment: development
+2026-08-20 02:49:22,136 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 02:49:22,136 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 02:49:22,136 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 02:50:52,005 - app.api.caption - INFO - Caption generation request: keywords=fdf...
+2026-08-20 02:50:52,017 - app.services.gemini_service - INFO - Generating caption with: tone=funny, platform=instagram, hashtags=5
+2026-08-20 02:51:34,933 - app.main - INFO - Shutting down application
+2026-08-20 14:50:31,820 - app.core.security - INFO - Security middleware configured
+2026-08-20 14:50:31,822 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 14:50:31,822 - app.main - INFO - Environment: development
+2026-08-20 14:50:41,310 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 14:50:41,315 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 14:50:41,317 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 14:55:14,248 - app.api.image - INFO - Image generation request: caption=Create a modern product launch poster....
+2026-08-20 14:55:14,256 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 14:55:14,649 - app.services.image_service - WARNING - Hugging Face image generation failed/fallback: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 14:55:24,784 - app.api.image - INFO - Image generation request: caption=Create a modern product launch poster....
+2026-08-20 14:55:24,785 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 14:55:24,874 - app.services.image_service - WARNING - Hugging Face image generation failed/fallback: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 14:55:31,475 - app.api.image - INFO - Image generation request: caption=Create a modern product launch poster....
+2026-08-20 14:55:31,476 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 14:55:31,558 - app.services.image_service - WARNING - Hugging Face image generation failed/fallback: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 15:11:18,625 - app.api.caption - INFO - Caption generation request: keywords=markehjvvuvjvjhbting digital marketing strategy...
+2026-08-20 15:11:18,637 - app.services.gemini_service - INFO - Generating caption with: tone=professional, platform=instagram, hashtags=5
+2026-08-20 15:32:12,733 - app.main - INFO - Shutting down application
+2026-08-20 15:32:35,770 - app.core.security - INFO - Security middleware configured
+2026-08-20 15:32:35,793 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 15:32:35,795 - app.main - INFO - Environment: development
+2026-08-20 15:32:43,800 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 15:32:43,801 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 15:32:43,802 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 15:44:05,310 - app.api.caption - INFO - Caption generation request: keywords=tech , data...
+2026-08-20 15:44:05,314 - app.services.gemini_service - INFO - Generating caption with: tone=professional, platform=linkedin, hashtags=5
+2026-08-20 15:48:35,596 - app.api.image - INFO - Image generation request: caption=Tech startup announcement....
+2026-08-20 15:48:35,600 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 15:48:35,986 - app.services.image_service - WARNING - Hugging Face image generation failed/fallback: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 15:50:51,947 - app.main - INFO - Shutting down application
+2026-08-20 15:51:00,027 - app.core.security - INFO - Security middleware configured
+2026-08-20 15:51:00,039 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 15:51:00,045 - app.main - INFO - Environment: development
+2026-08-20 15:51:08,414 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 15:51:08,416 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 15:51:08,418 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 16:13:27,905 - app.main - INFO - Shutting down application
+2026-08-20 16:13:36,177 - app.core.security - INFO - Security middleware configured
+2026-08-20 16:13:36,187 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 16:13:36,188 - app.main - INFO - Environment: development
+2026-08-20 16:13:46,295 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 16:13:46,297 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 16:13:46,299 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 16:13:46,758 - app.main - INFO - Shutting down application
+2026-08-20 16:13:52,338 - app.core.security - INFO - Security middleware configured
+2026-08-20 16:13:52,343 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 16:13:52,344 - app.main - INFO - Environment: development
+2026-08-20 16:14:01,317 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 16:14:01,318 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 16:14:01,318 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 16:25:51,025 - app.api.image - INFO - Poster from uploaded image request: prompt=
+2026-08-20 16:26:03,509 - app.api.image - INFO - Poster from uploaded image request: prompt=Professional LinkedIn marketing banner.
+2026-08-20 16:47:28,043 - app.api.caption - INFO - Caption generation request: keywords=Opening a new artisan coffee shop in downtown with...
+2026-08-20 16:47:28,054 - app.services.gemini_service - INFO - Generating caption with: tone=professional, platform=instagram, hashtags=5
+2026-08-20 16:47:49,685 - app.api.image - INFO - Image generation request: caption=Opening a new artisan coffee shop in downtown with...
+2026-08-20 16:47:49,686 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 16:47:50,158 - app.services.image_service - WARNING - Hugging Face image generation failed: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 16:47:50,159 - app.services.image_service - INFO - Attempting Pollinations AI image generation...
+2026-08-20 16:47:50,165 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advert...
+2026-08-20 16:54:14,846 - app.main - INFO - Shutting down application
+2026-08-20 16:54:23,580 - app.core.security - INFO - Security middleware configured
+2026-08-20 16:54:23,584 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 16:54:23,585 - app.main - INFO - Environment: development
+2026-08-20 16:54:31,338 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 16:54:31,340 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 16:54:31,341 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 16:54:31,670 - app.main - INFO - Shutting down application
+2026-08-20 16:54:38,962 - app.core.security - INFO - Security middleware configured
+2026-08-20 16:54:38,970 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 16:54:38,971 - app.main - INFO - Environment: development
+2026-08-20 16:54:48,278 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 16:54:48,279 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 16:54:48,280 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 16:59:35,040 - app.api.caption - INFO - Caption generation request: keywords=Showcasing creative design work and digital projec...
+2026-08-20 16:59:35,041 - app.services.gemini_service - INFO - Generating 3 caption options: tone=professional, platform=instagram, hashtags=5
+2026-08-20 16:59:55,182 - app.api.image - INFO - Image generation request: caption=Showcasing creative design work and digital projec...
+2026-08-20 16:59:55,184 - app.services.image_service - INFO - Attempting Hugging Face image generation...
+2026-08-20 16:59:55,473 - app.services.image_service - WARNING - Hugging Face image generation failed: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-08-20 16:59:55,474 - app.services.image_service - INFO - Attempting Pollinations AI image generation...
+2026-08-20 16:59:55,475 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advert...
+2026-08-20 17:02:53,743 - app.api.image - INFO - Poster from uploaded image request: prompt=Minimal Instagram advertisement.
+2026-08-20 17:03:14,600 - app.services.image_service - INFO - Generating new AI poster image from reference photo: Professional social media promotional poster graphic design, modern style, featuring A LeetCode achi...
+2026-08-20 17:03:14,603 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advert...
+2026-08-20 17:03:36,051 - app.services.image_service - WARNING - Pollinations AI generation from image reference failed: HTTP Error 404: Not Found. Falling back to uploaded base.
+2026-08-20 17:04:04,413 - app.api.image - INFO - Poster from uploaded image request: prompt=Minimal Instagram advertisement.
+2026-08-20 17:04:20,485 - app.services.image_service - INFO - Generating new AI poster image from reference photo: Professional social media promotional poster graphic design, modern style, featuring A congratulator...
+2026-08-20 17:04:20,487 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advert...
+2026-08-20 17:04:41,901 - app.services.image_service - WARNING - Pollinations AI generation from image reference failed: HTTP Error 404: Not Found. Falling back to uploaded base.
+2026-08-20 17:07:02,600 - app.main - INFO - Shutting down application
+2026-08-20 17:20:10,011 - app.core.security - INFO - Security middleware configured
+2026-08-20 17:20:10,014 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 17:20:10,014 - app.main - INFO - Environment: development
+2026-08-20 17:20:19,314 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 17:20:19,314 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 17:20:19,314 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 17:29:59,093 - app.api.image - INFO - Image generation request: caption=test poster...
+2026-08-20 17:29:59,093 - app.services.image_service - INFO - Generating AI poster from caption: Professional modern social media advertisement graphic design poster for instagram-post. Concept: test poster
+2026-08-20 17:29:59,094 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
+2026-08-20 17:35:26,889 - app.main - INFO - Shutting down application
+2026-08-20 17:35:29,053 - app.core.security - INFO - Security middleware configured
+2026-08-20 17:35:29,056 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 17:35:29,056 - app.main - INFO - Environment: development
+2026-08-20 17:35:38,145 - app.services.gemini_service - INFO - Using model (final fallback): gemma-4-26b-a4b-it
+2026-08-20 17:35:38,146 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 17:35:38,147 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 17:47:28,333 - app.api.image - INFO - Image generation request: caption=Coffee Poster...
+2026-08-20 17:47:28,337 - app.services.image_service - INFO - Generating AI poster from caption: Professional modern social media advertisement graphic design poster for instagram-post. Concept: Coffee Poster
+2026-08-20 17:47:28,341 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
+2026-08-20 17:51:58,131 - app.api.image - INFO - Poster from uploaded image request: prompt=Coffee Shop Poster
+2026-08-20 17:52:12,057 - app.services.image_service - INFO - Generating NEW AI poster graphic from photo reference: Professional social media promotional poster graphic design, modern style, inspired by The user wants a 1-2 sentence des...
+2026-08-20 17:52:12,058 - app.services.image_service - INFO - Generating AI poster from caption: Professional modern social media advertisement graphic design poster for instagram-post. Concept: Professional social media promotional poster graphic design, modern style, inspired by The user wants a 1-2 sentence description of the image provided.
+The image is a solid, uniform blue square.
+
+- Visual subject: None (it's a solid color).
+- Color palette: Electric/vibrant blue.
+- Setting: N/A (abstract).
+- Key aesthetic elements: Minimalism, monochromatic, solid color.
+
+Since the request is for a prompt for an AI advertisement poster graphic, and the input is just a blue square, I should describe it as a minimal, solid blue background that could serve as a canvas.
+
+Description:
+A minimalist, monochromatic solid vibrant blue background with no visible subject or setting. This ultra-clean, uniform field of electric blue serves as a sleek, high-contrast base for graphic elements.
+
+Let's try to condense it.
+"A minimalist, monochromatic solid vibrant blue background with no discernible subject or setting. This ultra-clean, uniform field of electric blue provides a sleek, high-contrast aesthetic for graphic overlays."
+
+Wait, the user asks to describe "this image". The image *is* just blue.
+So I will state what it is.
+
+"A minimalist, monochromatic field of solid, vibrant electric blue with no discernible subject or setting. The aesthetic is ultra-clean and uniform, providing a high-contrast, seamless background."
+
+One more attempt to be more "prompt-ready":
+"A minimalist, monochromatic solid vibrant blue background with a clean, uniform texture and no discernible subject. This ultra-sleek, electric blue canvas offers a high-contrast, seamless aesthetic for graphic design."
+
+Let's keep it simple as requested.
+"A minimalist, monochromatic solid vibrant blue background with no discernible subject or setting. The aesthetic is ultra-clean and uniform, creating a high-contrast, seamless canvas."
+A minimalist, monochromatic solid vibrant blue background with no discernible subject or setting. The aesthetic is ultra-clean and uniform, providing a high-contrast, seamless canvas.. Concept: Coffee Shop Poster
+2026-08-20 17:52:12,061 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
+2026-08-20 17:52:27,623 - app.main - INFO - Shutting down application
+2026-08-20 17:52:30,338 - app.core.security - INFO - Security middleware configured
+2026-08-20 17:52:30,340 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 17:52:30,341 - app.main - INFO - Environment: development
+2026-08-20 17:52:30,341 - app.services.gemini_service - INFO - Configured Gemini API model gemini-1.5-flash
+2026-08-20 17:52:30,341 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 17:52:30,341 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 17:53:55,100 - app.api.image - INFO - Poster from uploaded image request: prompt=Coffee Shop Poster
+2026-08-20 17:53:55,920 - app.services.gemini_service - WARNING - Could not describe image with Gemini Vision: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-08-20 17:53:55,921 - app.services.image_service - INFO - Generating NEW AI poster graphic from photo reference: Professional social media promotional poster graphic design, modern style, inspired by creative product presentation. Co...
+2026-08-20 17:53:55,922 - app.services.image_service - INFO - Generating AI poster from caption: Professional modern social media advertisement graphic design poster for instagram-post. Concept: Professional social media promotional poster graphic design, modern style, inspired by creative product presentation. Concept: Coffee Shop Poster
+2026-08-20 17:53:55,923 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
+2026-08-20 17:54:57,968 - app.api.caption - INFO - Caption generation request: keywords=instagram reel viral trending...
+2026-08-20 17:54:57,969 - app.services.gemini_service - INFO - Generating 3 caption options: tone=professional, platform=instagram, hashtags=5
