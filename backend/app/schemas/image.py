@@ -6,14 +6,18 @@ from typing import Optional
 
 
 class ImageRequest(BaseModel):
-    """Request model for image generation from caption."""
+    """Request model for image generation from caption or prompt."""
     
-    caption: str = Field(..., description="Caption to generate image from")
+    caption: str = Field(..., description="Caption or prompt to generate image from")
+    platform: Optional[str] = Field("instagram-post", description="Target platform style preset")
+    style: Optional[str] = Field("modern", description="Visual design style preset")
     
     class Config:
         json_schema_extra = {
             "example": {
-                "caption": "A beautiful sunset over the ocean with vibrant colors"
+                "caption": "A modern product launch poster for artisan coffee",
+                "platform": "instagram-post",
+                "style": "modern"
             }
         }
 
@@ -36,7 +40,7 @@ class ImageResponse(BaseModel):
                         "png": "url_to_png",
                         "jpg": "url_to_jpg"
                     },
-                    "caption": "A beautiful sunset over the ocean..."
+                    "caption": "A modern product launch poster for artisan coffee"
                 }
             }
         }

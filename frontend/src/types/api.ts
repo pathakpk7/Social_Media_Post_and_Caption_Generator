@@ -45,6 +45,8 @@ export interface ImageCaptionRequest {
 // Image Generation
 export interface ImageRequest {
   caption: string;
+  platform?: string;
+  style?: string;
 }
 
 export interface ImageResponse {

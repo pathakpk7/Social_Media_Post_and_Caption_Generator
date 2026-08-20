@@ -1,276 +1,231 @@
-import * as React from 'react';
-import { memo } from 'react';
-import { motion } from 'framer-motion';
-import { cn } from '@/utils/cn';
-import { WorkspaceCard } from "@/components/workspace/workspace-card";
-
-import {
-  WorkspaceSection,
-} from "@/components/workspace/workspace-section";
+import { memo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { WorkspaceCard } from '@/components/workspace/workspace-card';
+import { WorkspaceSection } from '@/components/workspace/workspace-section';
 import { Button } from '@/components/ui/button';
-import { Sparkles, RefreshCw, Shuffle, Copy, Download, Info } from 'lucide-react';
-
-const generationSteps = [
-  'Uploading Image...',
-  'Analyzing...',
-  'Generating...',
-  'Enhancing...',
-  'Optimizing...',
-  'Finishing...',
-];
+import { useNavigate } from 'react-router-dom';
+import {
+  Download,
+  RefreshCw,
+  Copy,
+  Sparkles,
+  MessageSquarePlus,
+  RotateCcw,
+  Sliders,
+  Check
+} from 'lucide-react';
 
 export interface AiControlsPanelProps {
   isGenerating?: boolean;
-  canGenerate?: boolean;
-  onGenerate?: () => void;
-  onRegenerate?: () => void;
-  onRandomStyle?: () => void;
-  onRandomPrompt?: () => void;
-  onVariation?: () => void;
-  onDownload?: (format: 'png' | 'jpg' | 'pdf') => void;
-  onCopyPrompt?: () => void;
-  onCopySettings?: () => void;
   generatedImage?: string | null;
   generationTime?: number;
   prompt?: string;
   style?: string;
   platform?: string;
+  onRegenerate?: (refinement?: string) => void;
+  onDownload?: (format: 'png' | 'jpg' | 'pdf') => void;
+  onCopyPrompt?: () => void;
+  onCopySettings?: () => void;
+  onUseAgain?: () => void;
 }
+
+const refinementChips = [
+  { id: 'minimal', label: 'More Minimal ✨' },
+  { id: 'vibrant', label: 'More Vibrant 🎨' },
+  { id: 'professional', label: 'More Professional 💼' },
+  { id: 'cinematic', label: 'More Cinematic 🎬' },
+];
 
 export const AiControlsPanel = memo(({
   isGenerating = false,
-  canGenerate = false,
-  onGenerate,
-  onRegenerate,
-  onRandomStyle,
-  onRandomPrompt,
-  onVariation,
-  onDownload,
-  onCopyPrompt,
-  onCopySettings,
   generatedImage,
   generationTime,
   prompt,
   style,
   platform,
+  onRegenerate,
+  onDownload,
+  onCopyPrompt,
+  onCopySettings,
+  onUseAgain,
 }: AiControlsPanelProps) => {
-  const [currentStep, setCurrentStep] = React.useState(0);
+  const navigate = useNavigate();
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedSettings, setCopiedSettings] = useState(false);
+  const [showRefinements, setShowRefinements] = useState(false);
 
-  React.useEffect(() => {
-    let interval: number;
-    if (isGenerating) {
-      interval = setInterval(() => {
-        setCurrentStep(prev => (prev + 1) % generationSteps.length);
-      }, 1500);
+  const handleCopyPromptClick = () => {
+    onCopyPrompt?.();
+    setCopiedPrompt(true);
+    setTimeout(() => setCopiedPrompt(false), 2000);
+  };
+
+  const handleCopySettingsClick = () => {
+    onCopySettings?.();
+    setCopiedSettings(true);
+    setTimeout(() => setCopiedSettings(false), 2000);
+  };
+
+  const handleCreateCaption = () => {
+    if (prompt) {
+      navigate('/caption', { state: { caption: prompt, platform: platform || 'instagram' } });
+    } else {
+      navigate('/caption');
     }
-    return () => clearInterval(interval);
-  }, [isGenerating]);
+  };
+
+  if (!generatedImage || isGenerating) {
+    return null;
+  }
 
   return (
-    <div className="space-y-4">
-      {/* Generate Button */}
-      <WorkspaceCard padding="lg">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <Button
-            variant="primary"
-            size="lg"
-            className="w-full"
-            onClick={onGenerate}
-            disabled={!canGenerate || isGenerating}
-          >
-            {isGenerating ? (
-              <>
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
-                {generationSteps[currentStep]}
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-5 h-5 mr-2" />
-                Generate Poster
-                <span className="ml-2 text-caption opacity-70">Ctrl + Enter</span>
-              </>
-            )}
-          </Button>
-        </motion.div>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="space-y-4 text-text-primary"
+    >
+      {/* 1. PRIMARY RESULT ACTION BAR */}
+      <WorkspaceCard padding="lg" className="border border-border/80 shadow-lg bg-card/80 backdrop-blur-md">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+          {/* Main Download Button */}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => onDownload?.('png')}
+              className="flex-1 sm:flex-none font-bold bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 shadow-md"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Download PNG
+            </Button>
+
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => onDownload?.('jpg')}
+              className="hidden sm:flex"
+            >
+              JPG
+            </Button>
+          </div>
+
+          {/* Regenerate Button & Quick Refinements */}
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => setShowRefinements(!showRefinements)}
+              className="flex-1 sm:flex-none font-semibold border-primary/40 text-primary hover:bg-primary/10"
+            >
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Refine & Regenerate
+            </Button>
+
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={handleCreateCaption}
+              className="font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm"
+            >
+              <MessageSquarePlus className="w-4 h-4 mr-2" />
+              Create Caption →
+            </Button>
+          </div>
+        </div>
+
+        {/* REFINEMENT CHIPS COLLAPSIBLE */}
+        <AnimatePresence>
+          {showRefinements && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="pt-4 mt-4 border-t border-border/60"
+            >
+              <p className="text-caption text-text-muted mb-2.5 font-medium flex items-center gap-1.5">
+                <Sliders className="w-3.5 h-3.5 text-primary" />
+                <span>Quick Aesthetic Refinements:</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {refinementChips.map((chip) => (
+                  <button
+                    key={chip.id}
+                    onClick={() => {
+                      onRegenerate?.(chip.id);
+                      setShowRefinements(false);
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-card border border-border/80 text-xs font-semibold text-text-secondary hover:border-primary hover:text-primary transition-all shadow-sm"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+                <button
+                  onClick={() => {
+                    onRegenerate?.();
+                    setShowRefinements(false);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/30 text-xs font-bold text-primary hover:bg-primary/20 transition-all"
+                >
+                  Standard Regenerate 🔄
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </WorkspaceCard>
 
-      {/* Generation Timeline */}
-      {isGenerating && (
-        <WorkspaceCard padding="md">
-          <div className="space-y-2">
-            {generationSteps.map((step, index) => (
-              <motion.div
-                key={step}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className={cn(
-                  'flex items-center gap-3 p-2 rounded-lg',
-                  index === currentStep ? 'bg-primary/10' : 'bg-card'
-                )}
+      {/* 2. ADDITIONAL UTILITIES (Copy, Use Again, Information) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* Copy & Reuse */}
+        <WorkspaceCard padding="md" className="border border-border/70">
+          <WorkspaceSection title="Actions & Shortcuts" icon={<Sparkles className="w-4 h-4 text-primary" />}>
+            <div className="grid grid-cols-3 gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleCopyPromptClick}
+                className="w-full text-xs font-semibold"
               >
-                <div
-                  className={cn(
-                    'w-2 h-2 rounded-full',
-                    index <= currentStep ? 'bg-primary' : 'bg-border'
-                  )}
-                />
-                <span className={cn(
-                  'text-small',
-                  index <= currentStep ? 'text-primary' : 'text-text-muted'
-                )}>
-                  {step}
-                </span>
-              </motion.div>
-            ))}
+                {copiedPrompt ? <Check className="w-3.5 h-3.5 mr-1 text-success" /> : <Copy className="w-3.5 h-3.5 mr-1" />}
+                {copiedPrompt ? 'Copied' : 'Prompt'}
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleCopySettingsClick}
+                className="w-full text-xs font-semibold"
+              >
+                {copiedSettings ? <Check className="w-3.5 h-3.5 mr-1 text-success" /> : <Copy className="w-3.5 h-3.5 mr-1" />}
+                {copiedSettings ? 'Copied' : 'Settings'}
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onUseAgain}
+                className="w-full text-xs font-semibold"
+              >
+                <RotateCcw className="w-3.5 h-3.5 mr-1" />
+                Use Again
+              </Button>
+            </div>
+          </WorkspaceSection>
+        </WorkspaceCard>
+
+        {/* Image Information */}
+        <WorkspaceCard padding="md" className="border border-border/70">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-text-muted font-medium">Generation Time:</span>
+            <span className="font-bold text-primary">{generationTime ? `${generationTime}s` : '< 3s'}</span>
+          </div>
+          <div className="flex items-center justify-between text-xs mt-2">
+            <span className="text-text-muted font-medium">Style & Format:</span>
+            <span className="font-bold text-text-primary capitalize">{style || 'Modern'} • {platform || 'Instagram'}</span>
           </div>
         </WorkspaceCard>
-      )}
-
-      {/* Quick Actions */}
-      {generatedImage && !isGenerating && (
-        <>
-          <WorkspaceCard padding="md">
-            <WorkspaceSection title="Quick Actions" icon={<RefreshCw className="w-4 h-4" />}>
-              <div className="space-y-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={onRegenerate}
-                  className="w-full"
-                >
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                  Regenerate
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={onRandomStyle}
-                  className="w-full"
-                >
-                  <Shuffle className="w-4 h-4 mr-2" />
-                  Random Style
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={onRandomPrompt}
-                  className="w-full"
-                >
-                  <Shuffle className="w-4 h-4 mr-2" />
-                  Random Prompt
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={onVariation}
-                  className="w-full"
-                >
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  Create Variation
-                </Button>
-              </div>
-            </WorkspaceSection>
-          </WorkspaceCard>
-
-          {/* Download */}
-          <WorkspaceCard padding="md">
-            <WorkspaceSection title="Export" icon={<Download className="w-4 h-4" />}>
-              <div className="space-y-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => onDownload?.('png')}
-                  className="w-full"
-                >
-                  <Download className="w-4 h-4 mr-2" />
-                  Download PNG
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => onDownload?.('jpg')}
-                  className="w-full"
-                >
-                  <Download className="w-4 h-4 mr-2" />
-                  Download JPG
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => onDownload?.('pdf')}
-                  className="w-full"
-                >
-                  <Download className="w-4 h-4 mr-2" />
-                  Download PDF
-                </Button>
-              </div>
-            </WorkspaceSection>
-          </WorkspaceCard>
-
-          {/* Copy Actions */}
-          <WorkspaceCard padding="md">
-            <WorkspaceSection title="Copy" icon={<Copy className="w-4 h-4" />}>
-              <div className="space-y-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={onCopyPrompt}
-                  className="w-full"
-                >
-                  <Copy className="w-4 h-4 mr-2" />
-                  Copy Prompt
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={onCopySettings}
-                  className="w-full"
-                >
-                  <Copy className="w-4 h-4 mr-2" />
-                  Copy Settings
-                </Button>
-              </div>
-            </WorkspaceSection>
-          </WorkspaceCard>
-
-          {/* Image Information */}
-          <WorkspaceCard padding="md">
-            <WorkspaceSection title="Image Information" icon={<Info className="w-4 h-4" />}>
-              <div className="space-y-3">
-                {generationTime && (
-                  <div className="flex justify-between">
-                    <span className="text-caption text-text-muted">Generation Time</span>
-                    <span className="text-small text-text-primary">{generationTime}s</span>
-                  </div>
-                )}
-                {prompt && (
-                  <div>
-                    <div className="text-caption text-text-muted mb-1">Prompt</div>
-                    <div className="text-small text-text-primary line-clamp-2">{prompt}</div>
-                  </div>
-                )}
-                {style && (
-                  <div className="flex justify-between">
-                    <span className="text-caption text-text-muted">Style</span>
-                    <span className="text-small text-text-primary capitalize">{style}</span>
-                  </div>
-                )}
-                {platform && (
-                  <div className="flex justify-between">
-                    <span className="text-caption text-text-muted">Platform</span>
-                    <span className="text-small text-text-primary capitalize">{platform}</span>
-                  </div>
-                )}
-              </div>
-            </WorkspaceSection>
-          </WorkspaceCard>
-        </>
-      )}
-    </div>
+      </div>
+    </motion.div>
   );
 });
 

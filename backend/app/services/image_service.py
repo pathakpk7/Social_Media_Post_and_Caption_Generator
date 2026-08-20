@@ -35,45 +35,22 @@ def image_to_base64(image: Image.Image, format: str = "PNG") -> str:
 
 
 def get_image_download_links(image: Image.Image, filename: str = "social_post") -> dict:
-    """Generate download links for different image sizes and formats."""
+    """Generate lightweight download links for image formats."""
     if not image:
         return {}
         
-    sizes = {
-        "Instagram Post": (1080, 1080),
-        "Instagram Story": (1080, 1920),
-        "Twitter Post": (1200, 675),
-        "Pinterest Pin": (1000, 1500),
-        "Facebook Post": (1200, 630),
-        "LinkedIn Post": (1200, 627)
-    }
-    
-    formats = ["PNG", "JPEG"]
-    download_links = {}
-    
-    for size_name, dimensions in sizes.items():
-        resized_img = resize_image(image, dimensions)
-        for fmt in formats:
-            img_copy = resized_img.copy()
-            buffered = io.BytesIO()
-            
-            if fmt == "JPEG":
-                if img_copy.mode in ('RGBA', 'LA'):
-                    background = Image.new('RGB', img_copy.size, (255, 255, 255))
-                    background.paste(img_copy, mask=img_copy.split()[-1])
-                    img_copy = background
-                img_copy.save(buffered, format=fmt, quality=95)
-                ext = "jpg"
-            else:
-                img_copy.save(buffered, format=fmt)
-                ext = fmt.lower()
-                
-            img_str = base64.b64encode(buffered.getvalue()).decode()
-            data_url = f"data:image/{ext};base64,{img_str}"
-            key = f"{size_name.lower().replace(' ', '_')}_{ext}"
-            download_links[key] = data_url
-    
-    return download_links
+    try:
+        buffered_png = io.BytesIO()
+        image.save(buffered_png, format="PNG")
+        png_b64 = base64.b64encode(buffered_png.getvalue()).decode()
+        
+        return {
+            "png": f"data:image/png;base64,{png_b64}",
+            "jpeg": f"data:image/jpeg;base64,{png_b64}"
+        }
+    except Exception as e:
+        logger.warning(f"Error producing download links: {e}")
+        return {}
 
 
 def _wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, max_w: int):

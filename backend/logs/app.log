@@ -202,3 +202,29 @@ A minimalist, monochromatic solid vibrant blue background with no discernible su
 2026-08-20 17:53:55,923 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
 2026-08-20 17:54:57,968 - app.api.caption - INFO - Caption generation request: keywords=instagram reel viral trending...
 2026-08-20 17:54:57,969 - app.services.gemini_service - INFO - Generating 3 caption options: tone=professional, platform=instagram, hashtags=5
+2026-08-20 18:39:25,432 - app.main - INFO - Shutting down application
+2026-08-20 18:39:35,820 - app.core.security - INFO - Security middleware configured
+2026-08-20 18:39:35,833 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 18:39:35,833 - app.main - INFO - Environment: development
+2026-08-20 18:39:35,834 - app.services.gemini_service - INFO - Configured Gemini API model gemini-1.5-flash
+2026-08-20 18:39:35,834 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 18:39:35,834 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 18:39:36,317 - app.main - INFO - Shutting down application
+2026-08-20 18:39:41,153 - app.core.security - INFO - Security middleware configured
+2026-08-20 18:39:41,162 - app.main - INFO - Starting AI Social Studio API v1.0.0
+2026-08-20 18:39:41,163 - app.main - INFO - Environment: development
+2026-08-20 18:39:41,163 - app.services.gemini_service - INFO - Configured Gemini API model gemini-1.5-flash
+2026-08-20 18:39:41,163 - app.services.gemini_service - INFO - Gemini model initialized successfully
+2026-08-20 18:39:41,164 - app.main - INFO - Gemini model initialized successfully
+2026-08-20 18:39:47,428 - app.api.image - INFO - Poster from uploaded image request: prompt=Coffee Shop Poster, style=modern, platform=instagram-post
+2026-08-20 18:39:48,623 - app.services.gemini_service - WARNING - Could not describe image with Gemini Vision: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+2026-08-20 18:39:48,624 - app.services.image_service - INFO - Generating NEW AI poster graphic from photo reference: Professional social media promotional poster graphic design, modern style, inspired by creative product presentation. Co...
+2026-08-20 18:39:48,625 - app.services.image_service - INFO - Generating AI poster from caption: Professional modern social media advertisement graphic design poster for instagram-post. Concept: Professional social media promotional poster graphic design, modern style, inspired by creative product presentation. Concept: Coffee Shop Poster
+2026-08-20 18:39:48,627 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
+2026-08-20 18:41:24,270 - app.api.image - INFO - Poster from uploaded image request: prompt=, style=modern, platform=instagram-post
+2026-08-20 18:41:24,735 - app.services.gemini_service - WARNING - Could not describe image with Gemini Vision: cannot identify image file <_io.BytesIO object at 0x000001CC0A9D62A0>
+2026-08-20 18:41:24,736 - app.services.image_service - INFO - Generating NEW AI poster graphic from photo reference: Professional social media promotional poster graphic design, modern style, inspired by creative product presentation. Co...
+2026-08-20 18:41:24,736 - app.services.image_service - INFO - Generating AI poster from caption: Professional modern social media advertisement graphic design poster for instagram-post. Concept: Professional social media promotional poster graphic design, modern style, inspired by creative product presentation. Concept: Featured high-tech social media campaign poster
+2026-08-20 18:41:24,737 - app.services.image_service - INFO - Calling Pollinations AI API: https://image.pollinations.ai/prompt/HD%20professional%20social%20media%20advertisement%20poster%20g...
+2026-08-20 18:41:28,112 - app.services.image_service - WARNING - Pollinations AI failed: The read operation timed out. Trying Hugging Face...
+2026-08-20 18:41:28,276 - app.services.image_service - WARNING - Hugging Face failed: <urlopen error [Errno 11001] getaddrinfo failed>. Generating synthetic poster...
