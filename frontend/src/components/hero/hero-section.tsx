@@ -74,8 +74,8 @@ export const HeroSection = () => {
             onClick={() => navigate('/studio')}
           >
             <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-small font-medium text-primary">
-              AI-Powered Social Media Content
+            <span className="text-small font-bold text-primary uppercase tracking-wider">
+              AI SOCIAL STUDIO
             </span>
           </motion.div>
 
@@ -84,9 +84,9 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-hero font-bold text-text-primary mb-6 leading-tight"
+            className="text-hero font-extrabold text-text-primary mb-6 leading-tight tracking-tight bg-gradient-to-r from-text-primary via-white to-text-secondary bg-clip-text text-transparent"
           >
-            AI Social Studio
+            Create. Captivate. Connect.
           </motion.h1>
 
           {/* Subtitle */}
@@ -94,9 +94,9 @@ export const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-title text-text-secondary mb-12 max-w-2xl mx-auto leading-relaxed"
+            className="text-title text-text-secondary mb-12 max-w-2xl mx-auto leading-relaxed font-normal"
           >
-            Generate captions, social media creatives and marketing content using AI in seconds.
+            AI-powered tools for creating social content that looks as good as it reads.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -109,7 +109,7 @@ export const HeroSection = () => {
             <Button
               variant="primary"
               size="lg"
-              className="group font-bold shadow-lg"
+              className="group font-bold shadow-xl shadow-primary/20 px-8 py-4 text-body rounded-2xl"
               onClick={() => navigate('/studio')}
             >
               Generate Content
@@ -119,35 +119,12 @@ export const HeroSection = () => {
             <Button
               variant="outline"
               size="lg"
-              className="font-semibold"
+              className="font-semibold px-8 py-4 text-body rounded-2xl"
               onClick={handleScrollToFeatures}
             >
               <Compass className="w-4 h-4 mr-2 text-primary" />
               Explore Features
             </Button>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex items-center justify-center gap-8 mt-16"
-          >
-            <div className="text-center">
-              <div className="text-heading font-bold text-text-primary">10K+</div>
-              <div className="text-small text-text-muted">Active Users</div>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <div className="text-heading font-bold text-text-primary">50K+</div>
-              <div className="text-small text-text-muted">Posts Generated</div>
-            </div>
-            <div className="w-px h-12 bg-border" />
-            <div className="text-center">
-              <div className="text-heading font-bold text-text-primary">99%</div>
-              <div className="text-small text-text-muted">Satisfaction</div>
-            </div>
           </motion.div>
         </div>
       </Container>

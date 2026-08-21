@@ -1,5 +1,6 @@
-import { Sparkles, Github, Linkedin, Mail, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Logo } from '@/components/navigation/logo';
 
 export const Footer = () => {
   const navigate = useNavigate();
@@ -21,13 +22,8 @@ export const Footer = () => {
         <div className="grid md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-title font-semibold text-text-primary">
-                AI Social Studio
-              </span>
+            <div className="mb-4">
+              <Logo size="md" showText={true} />
             </div>
             <p className="text-body text-text-secondary mb-6 max-w-md">
               Generate engaging captions, high-resolution social media creatives, and multi-channel marketing content powered by Google Gemini AI in seconds.

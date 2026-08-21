@@ -10,30 +10,41 @@ export interface LogoProps {
 
 const Logo = React.forwardRef<HTMLDivElement, LogoProps>(
   ({ className, size = 'md', showText = true }, ref) => {
+    const [useFallback, setUseFallback] = React.useState(false);
+
     const sizeClasses = {
-      sm: 'w-6 h-6',
-      md: 'w-8 h-8',
-      lg: 'w-10 h-10',
+      sm: 'w-7 h-7',
+      md: 'w-9 h-9',
+      lg: 'w-11 h-11',
     };
 
     const textSizes = {
       sm: 'text-small',
-      md: 'text-body',
-      lg: 'text-title',
+      md: 'text-body font-bold',
+      lg: 'text-title font-bold',
     };
 
     return (
-      <div ref={ref} className={cn('flex items-center gap-2', className)}>
+      <div ref={ref} className={cn('flex items-center gap-2.5', className)}>
         <div className={cn(
-          'relative flex items-center justify-center rounded-lg bg-gradient-to-br from-primary to-secondary shadow-glow',
+          'relative flex items-center justify-center rounded-full overflow-hidden flex-shrink-0',
           sizeClasses[size]
         )}>
-          <Sparkles className="text-white" strokeWidth={2.5} />
-          {/* Glow effect */}
-          <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-primary to-secondary opacity-50 blur-md" />
+          {!useFallback ? (
+            <img
+              src="/favicon.ico"
+              alt="AI Social Studio Logo"
+              className="w-full h-full object-contain rounded-full relative z-10 shadow-sm"
+              onError={() => setUseFallback(true)}
+            />
+          ) : (
+            <div className="w-full h-full rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center p-1.5 shadow-glow">
+              <Sparkles className="text-white relative z-10 w-full h-full" strokeWidth={2.5} />
+            </div>
+          )}
         </div>
         {showText && (
-          <span className={cn('font-semibold text-text-primary', textSizes[size])}>
+          <span className={cn('font-semibold text-text-primary tracking-tight', textSizes[size])}>
             AI Social Studio
           </span>
         )}

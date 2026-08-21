@@ -2,7 +2,9 @@ import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { cn } from '@/utils/cn';
+import { Logo } from '@/components/navigation/logo';
 import { 
+  Home,
   FileText, 
   Image as ImageIcon, 
   Sparkles, 
@@ -23,6 +25,7 @@ export interface SidebarItem {
 }
 
 const sidebarItems: SidebarItem[] = [
+  { id: 'home', label: 'Home', icon: Home, href: '/' },
   { id: 'caption', label: 'Caption Generator', icon: FileText, href: '/caption' },
   { id: 'poster', label: 'Poster Generator', icon: ImageIcon, href: '/poster' },
   { id: 'studio', label: 'AI Studio', icon: Sparkles, href: '/studio' },
@@ -76,14 +79,9 @@ export const Sidebar = ({ collapsed = false, onToggle, onClose, isMobile = false
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border">
           {!isCollapsed && (
-            <div className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary">
-                <Sparkles className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-title font-semibold text-text-primary">
-                AI Studio
-              </span>
-            </div>
+            <Link to="/" className="flex items-center gap-2 group">
+              <Logo size="md" showText={true} />
+            </Link>
           )}
           
           <div className="flex items-center gap-1">
@@ -117,7 +115,9 @@ export const Sidebar = ({ collapsed = false, onToggle, onClose, isMobile = false
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {sidebarItems.map((item) => {
             const Icon = item.icon;
-            const isActive = location.pathname === item.href || location.pathname.startsWith(`${item.href}/`);
+            const isActive = item.href === '/'
+              ? location.pathname === '/'
+              : location.pathname === item.href || location.pathname.startsWith(`${item.href}/`);
             
             return (
               <Link
@@ -154,7 +154,7 @@ export const Sidebar = ({ collapsed = false, onToggle, onClose, isMobile = false
                 
                 {/* Tooltip for collapsed state */}
                 {isCollapsed && (
-                  <div className="absolute left-full ml-2 px-2 py-1 bg-card border border-border rounded-lg text-small text-text-primary opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition-opacity">
+                  <div className="absolute left-full ml-2 px-2 py-1 bg-card border border-border rounded-lg text-small text-text-primary opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition-opacity shadow-lg z-50">
                     {item.label}
                   </div>
                 )}
